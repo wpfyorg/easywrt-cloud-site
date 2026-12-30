@@ -81,7 +81,7 @@ function consoleSidebar(path) {
   const links = CONSOLE_NAV.map((item) => {
     const alertBadge = item.path === '/app/alerts' && alerts > 0 ? `<span class="badge badge--alert" aria-label="${alerts} open alerts">${alerts}</span>` : '';
     return `<a class="side-link${navActive(path, item.path) ? ' is-active' : ''}" href="#${item.path}"${navActive(path, item.path) ? ' aria-current="page"' : ''}>${icon(item.icon)}<span>${esc(item.label)}</span>${alertBadge}</a>`;
-  }).join('');
+  });
   return `<aside class="app-side" id="app-side" aria-label="Workspace navigation">
     <a class="side-brand" href="#/" aria-label="EasyWRT Cloud home">${brand('#/')}</a>
     <div class="workspace-chip">
@@ -90,9 +90,9 @@ function consoleSidebar(path) {
     </div>
     <nav class="side-nav" aria-label="Console pages">
       <p class="side-section-label">Workspace</p>
-      ${links.slice(0, 5)}
+      ${links.slice(0, 5).join('')}
       <p class="side-section-label">Settings & help</p>
-      ${links.slice(5)}
+      ${links.slice(5).join('')}
       <a class="side-link" href="#/terms">${icon('file-text')}<span>Terms of service</span></a>
       <a class="side-link" href="#/community">${icon('message')}<span>Community & testing</span></a>
     </nav>
@@ -253,9 +253,9 @@ function renderOverview() {
       note: mostDevicesRouter ? `${deviceTop} on ${esc(mostDevicesRouter.name)}` : 'No device check-ins yet.'
     })}
     ${kpiCard({
-      label: `Blocked DNS lookups · ${plan.limits.dnsDays}-day window`, iconName: 'shield', tone: 'amber',
+      label: 'Blocked DNS lookups', iconName: 'shield', tone: 'amber',
       value: blocked.length, unit: 'blocked',
-      note: `${plural(state.dns.length, 'lookup')} recorded in this demo.`
+      note: `${plan.limits.dnsDays}-day window · ${plural(state.dns.length, 'lookup')} recorded.`
     })}
     ${kpiCard({
       label: 'Last verified backup', iconName: 'archive', tone: 'mint',
