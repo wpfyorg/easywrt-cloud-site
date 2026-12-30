@@ -1,0 +1,47 @@
+{
+  "source": "EasyWRT router at 10.1.1.1",
+  "capturedAt": "2026-12-30T05:41:52.026Z",
+  "images": [
+    {
+      "file": "assets/router/login.png",
+      "page": "EasyWRT sign in",
+      "source": "http://10.1.1.1/cgi-bin/luci/"
+    },
+    {
+      "file": "assets/router/dashboard.png",
+      "page": "Dashboard",
+      "source": "http://10.1.1.1/cgi-bin/luci/admin",
+      "capturedAt": "2026-12-30T05:41:15.554Z"
+    },
+    {
+      "file": "assets/router/clients.png",
+      "page": "Client Devices",
+      "source": "http://10.1.1.1/cgi-bin/luci/admin/clients",
+      "capturedAt": "2026-12-30T05:41:21.650Z"
+    },
+    {
+      "file": "assets/router/topology.png",
+      "page": "Topology",
+      "source": "http://10.1.1.1/cgi-bin/luci/admin/topology",
+      "capturedAt": "2026-12-30T05:41:28.227Z"
+    },
+    {
+      "file": "assets/router/wifi.png",
+      "page": "WiFi settings",
+      "source": "http://10.1.1.1/cgi-bin/luci/admin/settings/wifi",
+      "capturedAt": "2026-12-30T05:41:34.340Z"
+    },
+    {
+      "file": "assets/router/protection.png",
+      "page": "AdGuard protection",
+      "source": "http://10.1.1.1/cgi-bin/luci/admin/settings/protection",
+      "capturedAt": "2026-12-30T05:41:45.951Z"
+    },
+    {
+      "file": "assets/router/log-storage.png",
+      "page": "Log Storage",
+      "source": "http://10.1.1.1/cgi-bin/luci/admin/settings/storage",
+      "capturedAt": "2026-12-30T05:41:52.026Z"
+    }
+  ]
+}
