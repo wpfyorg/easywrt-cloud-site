@@ -226,7 +226,7 @@ function renderHome() {
       <div class="hero-copy">
         <div class="hero-badge"><span class="pulse-dot"></span>Cloud companion for EasyWRT <b>Open testing</b></div>
         <h1>Your router’s health, history &amp; backups — <span class="grad">off the box.</span></h1>
-        <p class="hero-lead">EasyWRT Cloud is a hosted companion for the router you already run. It keeps CPU, memory and temperature history, device counts, full DNS query history and encrypted config backups off the box. The router connects outbound: no open ports, no inbound tunnel, nothing to install on your LAN.</p>
+        <p class="hero-lead">EasyWRT Cloud is a hosted companion for the router you already run. It keeps CPU, memory and temperature history, device counts, full DNS query history and encrypted config backups off the router. It connects outbound: no open ports, no inbound tunnel, nothing to install on your LAN.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/signup">Start community testing ${icon('arrow-right')}</a>
           <a class="btn btn-ghost" href="${consoleHref}">${icon('terminal')} Explore the console</a>
