@@ -534,7 +534,7 @@ function renderAlerts() {
     <p class="demo-caption">${icon('info')} Rule switches save locally. They do not schedule real checks in this browser preview.</p>
   </section>`;
   const channels = `<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Notification channels</h2><p class="panel-desc">Where alerts would be delivered from the open-source server deployment. Saved as preferences here; no messages are sent.</p></div></div>
-    <div class="channel-form">
+    <div class="channel-grid">
       <label class="channel-option"><input type="checkbox" data-action="pref-change" data-key="inApp"${state.prefs.inApp ? ' checked' : ''}><span><strong>In-app alerts</strong><small>Show an alert queue in this console</small></span></label>
       <label class="channel-option"><input type="checkbox" data-action="pref-change" data-key="email" ${state.prefs.email ? ' checked' : ''}><span><strong>Email</strong><small>Send to ${esc(state.account?.email || 'your account email')}</small></span></label>
       <label class="channel-option"><input type="checkbox" data-action="pref-change" data-key="webhook"${state.prefs.webhook ? ' checked' : ''}><span><strong>Webhook</strong><small>POST a JSON alert payload to your endpoint</small></span></label>
