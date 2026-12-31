@@ -101,7 +101,7 @@ function consoleSidebar(path) {
       <div class="usage-head"><strong>Premium</strong><span>Free for life</span></div>
       <div class="usage-row"><span>Routers</span><b>${used} / ${max} used</b></div>
       <div class="meter meter--mint"><span style="width:${clamp(pct, 0, 100)}%"></span></div>
-      <p class="usage-meta">Community testing · lifetime Premium unlocked</p>
+      <p class="usage-meta">Community testing · lifetime Premium active</p>
     </div>
     <div class="side-user">
       <span class="avatar" aria-hidden="true">${initials(account.name)}</span>
@@ -568,7 +568,7 @@ function pricingPreviewCard(planId) {
   const isPremium = planId === 'premium';
   const features = PLAN_FEATURES[planId] || [];
   return `<article class="price-card${isPremium ? ' price-card--featured' : ''}">
-    <div class="price-card-head"><div><h3>${plan.name}</h3><p>${isPremium ? 'Every limit unlocked for one person or a small home lab.' : 'The baseline companion for a single router.'}</p></div>${isPremium ? '<span class="status-pill status-pill--trial">Launch preview</span>' : '<span class="status-pill status-pill--neutral">Baseline</span>'}</div>
+    <div class="price-card-head"><div><h3>${plan.name}</h3><p>${isPremium ? 'Every Premium limit for one person or a small home lab.' : 'The baseline companion for a single router.'}</p></div>${isPremium ? '<span class="status-pill status-pill--trial">Launch preview</span>' : '<span class="status-pill status-pill--neutral">Baseline</span>'}</div>
     <div class="price-amount"><strong>${launchPrice(planId, term, currency)}</strong><span>${isPremium ? 'billed as selected above · not active yet' : 'free, no account required to self-host'}</span></div>
     <ul class="price-features">${features.map((f) => `<li>${icon('check')}<span>${esc(f)}</span></li>`).join('')}</ul>
     ${isPremium ? '<div class="price-note"><span class="status-pill"><span class="status-dot"></span>Free for you as a tester</span><p>You already have Premium for life. Launch pricing is shown for transparency and is not charged while community testing continues.</p></div>' : '<div class="price-note"><span class="status-pill status-pill--neutral">Host it yourself</span><p>The open-source server is AGPL-3.0. The hosted Free tier is not active during community testing.</p></div>'}

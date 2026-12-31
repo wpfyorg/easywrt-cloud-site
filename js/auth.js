@@ -86,7 +86,7 @@ function renderMagicSent(mode) {
           <button type="button" class="btn btn-primary" data-action="open-magic-link">${icon('send')} Simulate opening the link</button>
           <button type="button" class="btn btn-outline-dark" data-action="reset-magic">${icon('arrow-left')} Use a different email</button>
         </div>
-        <p class="auth-foot">${isSignup ? 'Opening the link creates your workspace, joins community testing, and unlocks lifetime Premium.' : 'Opening the link signs you in to your workspace.'} In the real service, the link would arrive by email and expire quickly.</p>
+        <p class="auth-foot">${isSignup ? 'Opening the link creates your workspace, joins community testing, and gives you lifetime Premium.' : 'Opening the link signs you in to your workspace.'} In the real service, the link would arrive by email and expire quickly.</p>
       </div>
     </div>
   </main>`;

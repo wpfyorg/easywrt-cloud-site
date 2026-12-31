@@ -49,7 +49,7 @@ function siteFooter() {
       <div class="footer-grid">
         <div class="footer-about">
           ${brand('#/')}
-          <p>The open-source cloud companion for EasyWRT routers. Health, DNS history, encrypted backups and remote actions in one calm console.</p>
+          <p>Hosted monitoring, DNS history, encrypted backups and allowlisted remote actions for EasyWRT routers. The server is open source under AGPL-3.0.</p>
           <p class="footer-community">${icon('users')} Community testing is open · lifetime Premium for testers</p>
         </div>
         <div class="footer-col">
@@ -150,7 +150,7 @@ const FAQS = [
     a: 'Free keeps 7 days and Premium keeps 1 year. Within that window EasyWRT Cloud keeps full query history rather than a sample. Retention is applied automatically, and you can export filtered logs to CSV.'
   },
   {
-    q: 'Are backups really encrypted?',
+    q: 'Are backups encrypted?',
     a: 'Yes. Backups are encrypted with a passphrase before they leave the router; the cloud stores ciphertext it cannot read. If you lose the passphrase, we cannot recover the backup. Metadata such as snapshot size and timestamp stays visible to the service.'
   },
   {
@@ -226,7 +226,7 @@ function renderHome() {
       <div class="hero-copy">
         <div class="hero-badge"><span class="pulse-dot"></span>Cloud companion for EasyWRT <b>Open testing</b></div>
         <h1>Your router’s health, history &amp; backups — <span class="grad">off the box.</span></h1>
-        <p class="hero-lead">EasyWRT Cloud watches the router you already run. Resource trends, connected devices, full DNS history and encrypted backups live in one calm console, with no inbound ports and no agent to install.</p>
+        <p class="hero-lead">EasyWRT Cloud is a hosted companion for the router you already run. It keeps CPU, memory and temperature history, device counts, full DNS query history and encrypted config backups off the box. The router connects outbound: no open ports, no inbound tunnel, nothing to install on your LAN.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/signup">Start community testing ${icon('arrow-right')}</a>
           <a class="btn btn-ghost" href="${consoleHref}">${icon('terminal')} Explore the console</a>
@@ -255,7 +255,7 @@ function renderHome() {
       <div class="section-head">
         <p class="eyebrow">Why off-box</p>
         <h2>The router keeps the network running. The cloud remembers what happened.</h2>
-        <p class="lead">Router flash is small, reboots wipe recent history, and the local UI only exists while you are on the LAN. EasyWRT Cloud is the memory and remote pair of eyes your router does not have room for.</p>
+        <p class="lead">Router flash is small, reboots wipe recent logs, and the local UI only answers while you are on the LAN. EasyWRT Cloud stores that history off the router and shows it from anywhere.</p>
         <div class="section-actions"><a class="btn btn-ghost" href="${consoleHref}">See it with sample data ${icon('arrow-right')}</a></div>
       </div>
       <div class="layers-list">
@@ -270,15 +270,15 @@ function renderHome() {
   const pillars = `<section class="section section--alt" id="platform">
     <div class="container">
       <div class="section-head center">
-        <p class="eyebrow">Four pillars, one console</p>
-        <h2>Everything your router can’t tell you tomorrow.</h2>
-        <p class="lead">One workspace for the questions you ask after something changes: was it hot, what did that device look up, and can we get yesterday’s config back?</p>
+        <p class="eyebrow">What the cloud adds</p>
+        <h2>What the router forgets, the cloud keeps.</h2>
+        <p class="lead">One workspace for the questions you ask after something changes: was it running hot, what did that device look up, and can we get yesterday’s config back?</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card">
           <div class="feature-card-head"><span class="feature-icon">${icon('activity')}</span><span class="feature-tag feature-tag--core">Cloud core</span></div>
           <h3>Monitor the fleet</h3>
-          <p>Resource trends, uptime and device counts from every paired router. Spot a hot CPU or creeping memory use before it becomes a support call.</p>
+          <p>CPU, memory and temperature trends, uptime and device counts from every paired router. See a hot CPU or rising memory use before it becomes a support call.</p>
           <ul class="feature-points"><li>${icon('check')}CPU, memory and temperature history</li><li>${icon('check')}Fleet and per-router views</li></ul>
         </article>
         <article class="feature-card">
@@ -296,7 +296,7 @@ function renderHome() {
         <article class="feature-card">
           <div class="feature-card-head"><span class="feature-icon feature-icon--amber">${icon('zap')}</span><span class="feature-tag feature-tag--next">Next</span></div>
           <h3>Run remote actions</h3>
-          <p>A short allowlist of cloud jobs, not a shell. Queue a job from the console and see it acknowledged on the next check-in.</p>
+          <p>A short allowlist of jobs the router picks up on its next check-in, not a shell. Queue one from the console and see when the router acknowledges it.</p>
           <ul class="feature-points"><li>${icon('check')}Speed test, pause reporting, on-demand backup</li><li>${icon('check')}Planned for release · previewed in the demo</li></ul>
         </article>
       </div>
@@ -308,7 +308,7 @@ function renderHome() {
       <div class="section-head">
         <p class="eyebrow">Open source at the core</p>
         <h2>Use our cloud. Or run the same server yourself.</h2>
-        <p class="lead">The cloud application is open source under AGPL-3.0. Host it on a small VPS, a home server or your own hardware. Hosted convenience is the product; lock-in is not.</p>
+        <p class="lead">The cloud application is open source under AGPL-3.0. Run it on a small VPS or your own hardware. The hosted plan exists to save you that upkeep, not to lock you in.</p>
         <div class="section-actions">
           <a class="btn btn-primary" href="#/self-host">Self-host overview ${icon('arrow-right')}</a>
           <a class="text-link text-link-light" href="${GITHUB_CLOUD}" target="_blank" rel="noopener noreferrer">View EasyWRT Cloud on GitHub ${icon('external')}</a>
@@ -330,7 +330,7 @@ function renderHome() {
     <div class="container">
       <div class="section-head center">
         <p class="eyebrow">Pairing</p>
-        <h2>From router to cloud in three quiet steps.</h2>
+        <h2>Pair a router in three steps.</h2>
         <p class="lead">Pairing links one router to your workspace. The router dials out; nothing on your LAN is exposed.</p>
       </div>
       <div class="steps-row">
@@ -361,7 +361,7 @@ function renderHome() {
     <div class="container">
       <div class="section-head center">
         <p class="eyebrow">Underneath the cloud</p>
-        <h2>EasyWRT stays on the router. That’s the point.</h2>
+        <h2>EasyWRT keeps running on the router.</h2>
         <p class="lead">Cloud is a companion, not a replacement. These are real captures of EasyWRT running on a <span class="mono">10.1.1.1</span> router, where the local controls live.</p>
       </div>
       <div class="proof-grid">
@@ -416,7 +416,7 @@ function renderHome() {
     <div class="container">
       <div class="cta-band">
         <div class="cta-inner">
-          <div><p class="eyebrow">Community testing</p><h2>Your router already does the hard work. Let the cloud remember it.</h2><p>Join with a magic link and get Premium free for life as a pre-launch tester. No card, no expiry, no pressure.</p></div>
+          <div><p class="eyebrow">Community testing</p><h2>Your router already does the hard work. Let the cloud remember it.</h2><p>Join with a magic link and get Premium free for life as a pre-launch tester. No card and no expiry date.</p></div>
           <div class="cta-actions"><a class="btn btn-light" href="#/signup">Join community testing ${icon('arrow-right')}</a><a class="btn btn-ghost" href="#/login">Sign in</a></div>
         </div>
       </div>
@@ -432,7 +432,7 @@ function renderCommunity() {
   const content = `<section class="page-hero">
     <div class="container">
       <div class="hero-badge"><span class="pulse-dot"></span>Community testing <b>Open now</b></div>
-      <h1>Shape EasyWRT Cloud <span class="grad">before the first invoice.</span></h1>
+      <h1>Help shape EasyWRT Cloud <span class="grad">before paid plans open.</span></h1>
       <p class="lead">We are testing the cloud companion in the open. Join with a magic link, try the console with sample data, and help decide what the first public release gets right. Testers keep Premium free for life.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="#/signup">Join community testing ${icon('arrow-right')}</a><a class="btn btn-ghost" href="#/login">Sign in to your workspace</a></div>
       <ul class="hero-proof"><li>${icon('credit-card')} No card required</li><li>${icon('users')} Lifetime Premium for testers</li><li>${icon('mail')} Magic-link sign-in only</li></ul>
@@ -452,8 +452,8 @@ function renderCommunity() {
     <div class="container community-grid">
       <div class="feature-card">
         <div class="feature-card-head"><span class="feature-icon">${icon('message')}</span><span class="feature-tag feature-tag--core">What we ask</span></div>
-        <h3>Honest feedback, at your pace</h3>
-        <p>You do not need to be a router expert. Use the flows the way you would at home and tell us where the console loses you, what data is missing and which promise feels unclear.</p>
+        <h3>Use it as you would at home</h3>
+        <p>You do not need to be a router expert. Run the flows the way you would at home and tell us where the console gets confusing, what data is missing and which claim you do not believe.</p>
         <ul class="feature-points">
           <li>${icon('check')}Try at least one console flow and one backup preview</li>
           <li>${icon('check')}Report bugs or confusing copy in GitHub issues</li>
@@ -529,7 +529,7 @@ function renderPricing(params = {}) {
     <div class="container">
       <div class="hero-badge"><span class="pulse-dot"></span>Community testing <b>Free for testers</b></div>
       <h1>Start free. Upgrade when you want <span class="grad">longer memory.</span></h1>
-      <p class="lead">Free covers one router. Premium adds more routers, a full year of DNS history, more encrypted backups and every alert channel. During community testing, every tester gets Premium limits at no charge.</p>
+      <p class="lead">Free covers one router and 7 days of DNS history. Premium adds four more router slots, a full year of history, 30 encrypted backup slots and every alert channel. During community testing, testers get Premium limits for free.</p>
     </div>
   </section>
   <section class="section">
@@ -545,7 +545,7 @@ function renderPricing(params = {}) {
   </section>
   <section class="section section--alt">
     <div class="container">
-      <div class="section-head center"><p class="eyebrow">Plan comparison</p><h2>What changes when you move to Premium.</h2><p class="lead">Free is useful on its own. Premium is for longer history, more routers and the full alert toolkit.</p></div>
+      <div class="section-head center"><p class="eyebrow">Plan comparison</p><h2>What changes when you move to Premium.</h2><p class="lead">Free covers one router and 7 days of history. Premium adds four more router slots, a full year of DNS history, 30 backup slots and every alert channel.</p></div>
       <div class="compare-wrap">
         <table class="compare-table">
           <caption class="sr-only">Comparison of Free and Premium features</caption>
@@ -560,7 +560,7 @@ function renderPricing(params = {}) {
     <div class="container">
       <div class="cta-band">
         <div class="cta-inner">
-          <div><p class="eyebrow">Best current price: $0</p><h2>Test first. Decide about paying later.</h2><p>Join community testing today and keep Premium free for life. No payment details are collected while checkout is off.</p></div>
+          <div><p class="eyebrow">Current price: $0</p><h2>Try it first. Decide about paying later.</h2><p>Join community testing and keep Premium free for life. No payment details are collected while checkout is off.</p></div>
           <div class="cta-actions"><a class="btn btn-light" href="#/signup">Join community testing ${icon('arrow-right')}</a><a class="btn btn-ghost" href="#/faq">Read pricing questions</a></div>
         </div>
       </div>
@@ -576,7 +576,7 @@ function renderSelfHost() {
     <div class="container">
       <div class="hero-badge"><span class="pulse-dot"></span>Open source under AGPL-3.0 <b>Self-host ready</b></div>
       <h1>Run the cloud yourself. <span class="grad">Or let us run it.</span></h1>
-      <p class="lead">The EasyWRT Cloud server is open source. If you want the data plane on your own hardware, self-hosting is a first-class option. If you would rather not babysit a server, the hosted plan is the same idea without the upkeep.</p>
+      <p class="lead">The EasyWRT Cloud server is open source under AGPL-3.0. Run it on your own hardware if you want to keep the data yourself, or use the hosted plan if you would rather not maintain a server.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="${GITHUB_CLOUD}" target="_blank" rel="noopener noreferrer">${icon('github')} Read the repository ${icon('external')}</a><a class="btn btn-ghost" href="#/signup">Or join hosted testing</a></div>
     </div>
   </section>
@@ -585,8 +585,8 @@ function renderSelfHost() {
       <div>
         <div class="section-head">
           <p class="eyebrow">The shape of a self-hosted install</p>
-          <h2>A small server, your rules, no lock-in.</h2>
-          <p class="lead">The hosted cloud is built from the same pieces you can run yourself. Nothing about the router integration depends on a proprietary agent.</p>
+          <h2>One Node.js process and a SQLite file.</h2>
+          <p class="lead">The hosted cloud runs the same code you can run yourself. Nothing about the router integration depends on a proprietary agent.</p>
         </div>
         <div class="selfhost-steps">
           <div class="sh-step"><div><h3>Your routers dial your endpoint</h3><p>Pair EasyWRT routers with your server’s workspace. Telemetry and DNS snapshots travel over outbound HTTPS, and encrypted backups arrive as ciphertext.</p></div></div>
@@ -594,7 +594,7 @@ function renderSelfHost() {
           <div class="sh-step"><div><h3>Put HTTPS in front, then pick your integrations</h3><p>Terminate TLS with Caddy or your usual reverse proxy. Resend can deliver magic links, an S3-compatible bucket can hold backup objects and Dodo can handle payments when you charge.</p></div></div>
           <div class="sh-step"><div><h3>Update from the public repository</h3><p>Pull new releases from GitHub and restart the process. Your data stays in the SQLite file and storage bucket; no export dance is required.</p></div></div>
         </div>
-        <p class="selfhost-note">${icon('info')} <strong>No invented one-liners here.</strong> Commands, environment variables and current runtime requirements live in the repository README and may change between releases. Treat that README as the source of truth.</p>
+        <p class="selfhost-note">${icon('info')} Setup commands, environment variables and runtime requirements live in the repository README and may change between releases. That README is the source of truth.</p>
       </div>
       <div class="arch-card" aria-label="Self-hosted architecture overview">
         <div class="arch-card-head"><span class="eyebrow">Self-hosted shape</span><span class="badge-real">${icon('check-circle')} AGPL-3.0</span></div>
@@ -662,7 +662,7 @@ function renderSecurity() {
     <div class="container">
       <div class="hero-badge"><span class="pulse-dot"></span>Security overview <b>Outbound by design</b></div>
       <h1>Cloud visibility without <span class="grad">opening your router to the internet.</span></h1>
-      <p class="lead">No port-forwards. No inbound tunnel. No traffic detour. Here is exactly what the hosted service can see, what it cannot, and what full DNS history means for privacy.</p>
+      <p class="lead">No port-forwards and no inbound tunnel. Here is what the hosted service can see, what it cannot, and what storing full DNS history means for privacy.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="#/faq">Read common questions ${icon('arrow-right')}</a><a class="btn btn-ghost" href="#/community">Join community testing</a></div>
     </div>
   </section>
@@ -692,7 +692,7 @@ function renderSecurity() {
   </section>
   <section class="section section--alt">
     <div class="container">
-      <div class="section-head center"><p class="eyebrow">Trust boundaries</p><h2>What the cloud can and cannot do.</h2><p class="lead">Encryption and narrow permissions only help if they are stated clearly. These are the boundaries we design to.</p></div>
+      <div class="section-head center"><p class="eyebrow">Trust boundaries</p><h2>What the cloud can and cannot do.</h2><p class="lead">These are the limits we design to. Where a guarantee stops, we say so.</p></div>
       <div class="trust-grid">
         <div class="trust-card"><span class="trust-icon">${icon('shield')}</span><h3>Outbound-only access</h3><p>No inbound port is opened on the router, and no agent accepts connections from the internet. There is no route from the cloud into your LAN.</p></div>
         <div class="trust-card"><span class="trust-icon">${icon('zap')}</span><h3>A short action allowlist</h3><p>Remote jobs such as a speed test, reporting pause or on-demand backup are fixed commands queued for the next check-in. There is no arbitrary shell.</p></div>
@@ -718,7 +718,7 @@ function renderSecurity() {
       </div>
       <div class="privacy-notes-head">
         <p class="eyebrow">Boundaries worth knowing</p>
-        <h3>Three limits we’d rather state than hide.</h3>
+        <h3>Three limits worth knowing.</h3>
       </div>
       <div class="privacy-notes">
         <article class="privacy-note">
@@ -746,7 +746,7 @@ function renderSecurity() {
     <div class="container">
       <div class="cta-band">
         <div class="cta-inner">
-          <div><p class="eyebrow">Questions about a specific boundary?</p><h2>Read the FAQ, or ask in the open repository.</h2><p>The server code and issue tracker are public. Bring the skeptical questions.</p></div>
+          <div><p class="eyebrow">Questions about a specific boundary?</p><h2>Read the FAQ, or ask in the open repository.</h2><p>The server code and issue tracker are public. If an answer here is missing, open an issue.</p></div>
           <div class="cta-actions"><a class="btn btn-light" href="#/faq">Read the FAQ ${icon('arrow-right')}</a><a class="btn btn-ghost" href="${GITHUB_CLOUD}" target="_blank" rel="noopener noreferrer">Open GitHub ${icon('external')}</a></div>
         </div>
       </div>
@@ -769,7 +769,7 @@ function renderFaq() {
     <div class="container faq-layout">
       <div class="faq-intro">
         <p class="eyebrow">The full list</p>
-        <h2>Plain answers, no fine print.</h2>
+        <h2>Short answers, with the limits included.</h2>
         <p>Still unsure about something? Open an issue in the EasyWRT Cloud repository and we will add the answer here.</p>
         <div class="section-actions"><a class="btn btn-ghost btn-sm" href="${GITHUB_CLOUD}" target="_blank" rel="noopener noreferrer">${icon('github')} Ask on GitHub ${icon('external')}</a></div>
       </div>
@@ -780,7 +780,7 @@ function renderFaq() {
     <div class="container">
       <div class="cta-band">
         <div class="cta-inner">
-          <div><p class="eyebrow">Try it first</p><h2>No card. No router changes. Just the preview.</h2><p>Create a community tester account and explore every console screen with sample data.</p></div>
+          <div><p class="eyebrow">Try it first</p><h2>Open the console without touching your router.</h2><p>Create a community tester account and explore every screen with sample data. No card required.</p></div>
           <div class="cta-actions"><a class="btn btn-light" href="#/signup">Join community testing ${icon('arrow-right')}</a><a class="btn btn-ghost" href="#/security">Security overview</a></div>
         </div>
       </div>
