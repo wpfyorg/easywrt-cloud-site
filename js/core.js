@@ -79,7 +79,10 @@ const ICON_PATHS = {
   logout: '<path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M15 8l4 4-4 4M19 12H9"/>',
   archive: '<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
-  'rotate-ccw': '<path d="M3 4v6h6"/><path d="M4.5 15a8 8 0 1 0 .7-7.5L3 10"/>'
+  'rotate-ccw': '<path d="M3 4v6h6"/><path d="M4.5 15a8 8 0 1 0 .7-7.5L3 10"/>',
+  'cloud-upload': '<path d="M17.5 19H7a5 5 0 0 1-.8-9.94A6 6 0 0 1 17.9 8.5 5.25 5.25 0 0 1 17.5 19Z"/><path d="M12 16V9.5M9.5 12 12 9.5l2.5 2.5"/>',
+  'shield-lock': '<path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.9 7.5 9.5 4.4-1.6 7.5-4.9 7.5-9.5V6L12 3Z"/><rect x="9.5" y="11" width="5" height="4.5" rx="1.2"/><path d="M10.5 11V9.8a1.5 1.5 0 0 1 3 0V11"/>',
+  'clipboard-check': '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m8.5 12.5 2.4 2.4 4.6-4.8"/>'
 };
 
 function icon(name, extra = '') {

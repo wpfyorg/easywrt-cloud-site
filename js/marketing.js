@@ -338,7 +338,6 @@ function renderHome() {
         <div class="step-card"><span class="step-num">02</span><span class="step-icon">${icon('key')}</span><h3>Enter the code in your workspace</h3><p>Type the code on the pairing page. It ties the router to your account and leaves your LAN closed.</p></div>
         <div class="step-card"><span class="step-num">03</span><span class="step-icon">${icon('activity')}</span><h3>Watch the first check-in arrive</h3><p>Health, devices and DNS history begin filling the console within a minute. The local UI keeps working as before.</p></div>
       </div>
-      <p class="step-note">${icon('info')} This site is a front-end preview: pairing adds a sample router in your browser only. No live router is contacted.</p>
       <div class="center"><a class="btn btn-ghost" href="#/pair" data-action="begin-pair">Try the pairing demo ${icon('arrow-right')}</a></div>
     </div>
   </section>`;
@@ -392,9 +391,9 @@ function renderHome() {
           <p>The router dials out to the cloud; the cloud never dials in. Remote actions are a short allowlist, not a shell, and every request is logged.</p>
         </div>
         <ul class="security-teaser-list">
-          <li>${icon('shield')}<span><strong>Outbound only</strong>HTTPS from router to cloud</span></li>
-          <li>${icon('lock')}<span><strong>Encrypted backups</strong>The server stores ciphertext</span></li>
-          <li>${icon('list')}<span><strong>Audited actions</strong>Every job is recorded</span></li>
+          <li>${icon('cloud-upload')}<span><strong>Outbound only</strong>HTTPS from router to cloud</span></li>
+          <li>${icon('shield-lock')}<span><strong>Encrypted backups</strong>The server stores ciphertext</span></li>
+          <li>${icon('clipboard-check')}<span><strong>Audited actions</strong>Every job is recorded</span></li>
         </ul>
         <a class="btn btn-ghost" href="#/security">Read how security works ${icon('arrow-right')}</a>
       </div>
@@ -717,10 +716,29 @@ function renderSecurity() {
           </table>
         </div>
       </div>
+      <div class="privacy-notes-head">
+        <p class="eyebrow">Boundaries worth knowing</p>
+        <h3>Three limits we’d rather state than hide.</h3>
+      </div>
       <div class="privacy-notes">
-        <div class="privacy-note">${icon('info')}<div><strong>What a compromised server could do</strong><p>Read stored telemetry and DNS history, and queue allowlisted actions to paired routers. It could not read the contents of encrypted backups or route your internet traffic through the service.</p></div></div>
-        <div class="privacy-note">${icon('key')}<div><strong>Passphrase limits</strong><p>Backup metadata such as size and timestamp remains visible to the service. The passphrase is never sent; if you lose it, no recovery path exists, including for us.</p></div></div>
-        <div class="privacy-note">${icon('globe')}<div><strong>Regional storage</strong><p>Hosted workspaces are stored in Ashburn, United States. Self-hosting lets you pick the machine and country. Export or reset your preview data from Account at any time.</p></div></div>
+        <article class="privacy-note">
+          <span class="privacy-note-icon privacy-note-icon--warn">${icon('shield-lock')}</span>
+          <span class="privacy-note-tag">Threat model</span>
+          <strong>What a compromised server could do</strong>
+          <p>Read stored telemetry and DNS history, and queue allowlisted actions to paired routers. It could not read the contents of encrypted backups or route your internet traffic through the service.</p>
+        </article>
+        <article class="privacy-note">
+          <span class="privacy-note-icon privacy-note-icon--key">${icon('key')}</span>
+          <span class="privacy-note-tag">Recovery</span>
+          <strong>Passphrase limits</strong>
+          <p>Backup metadata such as size and timestamp remains visible to the service. The passphrase is never sent; if you lose it, no recovery path exists, including for us.</p>
+        </article>
+        <article class="privacy-note">
+          <span class="privacy-note-icon privacy-note-icon--geo">${icon('globe')}</span>
+          <span class="privacy-note-tag">Residency</span>
+          <strong>Regional storage</strong>
+          <p>Hosted workspaces are stored in Ashburn, United States. Self-hosting lets you pick the machine and country. Export or reset your preview data from Account at any time.</p>
+        </article>
       </div>
     </div>
   </section>

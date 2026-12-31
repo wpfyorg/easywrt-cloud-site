@@ -83,7 +83,7 @@ function consoleSidebar(path) {
     return `<a class="side-link${navActive(path, item.path) ? ' is-active' : ''}" href="#${item.path}"${navActive(path, item.path) ? ' aria-current="page"' : ''}>${icon(item.icon)}<span>${esc(item.label)}</span>${alertBadge}</a>`;
   });
   return `<aside class="app-side" id="app-side" aria-label="Workspace navigation">
-    <a class="side-brand" href="#/" aria-label="EasyWRT Cloud home">${brand('#/')}</a>
+    <div class="side-brand">${brand('#/')}</div>
     <div class="workspace-chip">
       <span class="workspace-tile" aria-hidden="true">${initials(workspaceName())}</span>
       <span class="workspace-text"><strong class="workspace-name">${esc(workspaceName())}</strong><span class="workspace-role">Demo workspace · local data</span></span>
@@ -98,7 +98,8 @@ function consoleSidebar(path) {
     </nav>
     <div class="side-spacer"></div>
     <div class="side-usage">
-      <div class="usage-head"><span>Premium · Free for testers</span><span>${used} / ${max} routers</span></div>
+      <div class="usage-head"><strong>Premium</strong><span>Free for life</span></div>
+      <div class="usage-row"><span>Routers</span><b>${used} / ${max} used</b></div>
       <div class="meter meter--mint"><span style="width:${clamp(pct, 0, 100)}%"></span></div>
       <p class="usage-meta">Community testing · lifetime Premium unlocked</p>
     </div>
@@ -166,7 +167,7 @@ function renderApp(path, params) {
     ${appBackdrop()}
     <div class="app-frame">
       ${appBar()}
-      <main id="main" class="app-content" tabindex="-1">${route.html}</main>
+      <main id="main" class="app-content" tabindex="-1"><div class="console-page">${route.html}</div></main>
     </div>
   </div>`;
 }
@@ -636,7 +637,7 @@ function renderAccount() {
     actions: `<button type="button" class="btn btn-outline-dark" data-action="sign-out">${icon('logout')} Sign out</button>`
   });
   const profile = `<section class="panel">
-    <div class="profile-head"><span class="avatar avatar-lg" aria-hidden="true">${initials(account.name)}</span><div class="profile-head-text"><h2>${esc(account.name)}</h2><p>${esc(account.email)}</p><span class="status-pill status-pill--trial">Community tester · Premium free for life</span></div></div>
+    <div class="profile-head"><span class="avatar avatar-lg" aria-hidden="true">${initials(account.name)}</span><div class="profile-head-text"><strong>${esc(account.name)}</strong><span>${esc(account.email)}</span><span class="status-pill status-pill--trial">Community tester · Premium free for life</span></div></div>
     <dl class="fact-list"><div><dt>Workspace</dt><dd>${esc(workspaceName())}</dd></div><div><dt>Member since</dt><dd>${fmtDate(account.joinedAt)}</dd></div><div><dt>Tester since</dt><dd>${fmtDate(account.testerSince || account.joinedAt)}</dd></div><div><dt>Plan</dt><dd>Premium · ${plan.limits.routers} routers, ${plan.limits.dnsDays}-day DNS, ${plan.limits.backups} backup slots</dd></div></dl>
   </section>`;
   const terms = `<section class="panel">
@@ -649,8 +650,8 @@ function renderAccount() {
       <li>${icon('check')}<span><strong>Data stays yours.</strong> Export this browser workspace at any time. Clearing local site data removes it from this browser.</li>
     </ul>
   </section>`;
-  const dataPanel = `<section class="panel danger-panel">
-    <div class="panel-head"><div><h2 class="panel-title">Your data in this demo</h2><p class="panel-sub">This site is a front-end demo. Your sample workspace lives in this browser’s local storage, not on a server. Export it as JSON or CSV, or reset it to the original sample set.</p></div></div>
+  const dataPanel = `<section class="panel">
+    <div class="panel-head"><div><h2 class="panel-title">Your data in this demo</h2><p class="panel-desc">This site is a front-end demo. Your sample workspace lives in this browser’s local storage, not on a server. Export it as JSON or CSV, or reset it to the original sample set.</p></div></div>
     <div class="data-actions">
       <div class="data-action-row"><div class="data-action-main"><strong>Download workspace data</strong><span>Full demo workspace as JSON, or DNS records as CSV.</span></div><div class="data-action-buttons"><button type="button" class="btn btn-outline-dark btn-sm" data-action="download-data-json">${icon('download')} JSON</button><button type="button" class="btn btn-outline-dark btn-sm" data-action="download-dns-csv">${icon('download')} DNS CSV</button></div></div>
       <div class="data-action-row"><div class="data-action-main"><strong>Reset demo workspace</strong><span>Restore the original sample routers, devices, lookups, backups and alerts. Your account and tester status stay signed in.</span></div><button type="button" class="btn btn-danger-outline btn-sm" data-action="open-reset-workspace">Reset workspace</button></div>

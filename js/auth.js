@@ -26,7 +26,7 @@ function authArt(mode) {
       <h2>${title}</h2>
       <p class="art-lead">${lead}</p>
     </div>
-    ${shotFrame('assets/router/dashboard.png', 'EasyWRT local router dashboard at 10.1.1.1 showing system status and resources', { url: '10.1.1.1 — EasyWRT', loading: 'eager', caption: 'Real capture · EasyWRT local dashboard at 10.1.1.1, separate from the cloud console.' })}
+    ${shotFrame('assets/cloud/router-detail.png', 'Real EasyWRT Cloud router page showing online status, throughput, CPU and memory history', { url: 'easywrt.bricksgenius.com — EasyWRT Cloud', loading: 'eager', caption: 'Real EasyWRT Cloud screenshot · router health and history' })}
     <ul class="art-facts">${items.map((item) => `<li>${icon('check')}<span>${esc(item)}</span></li>`).join('')}</ul>
   </aside>`;
 }
@@ -138,12 +138,13 @@ function pairAside() {
       <h2 id="pair-aside-title">One code. No port forwarding.</h2>
       <p>The router checks in on its own outbound HTTPS connection. The cloud never dials into your LAN, and traffic keeps flowing straight to your ISP.</p>
     </div>
+    ${shotFrame('assets/cloud/router-history.png', 'Real EasyWRT Cloud router page showing 7 days of throughput, CPU, memory, temperature and latency charts', { url: 'easywrt.bricksgenius.com — EasyWRT Cloud', loading: 'eager', caption: 'Real EasyWRT Cloud screenshot · router history' })}
     <div class="pair-flow" aria-label="Router to cloud connection path">
       <div class="pair-flow-node"><span class="flow-icon">${icon('router')}</span><div><strong>EasyWRT router</strong><span>Starts the check-in</span></div></div>
       <div class="pair-flow-link"><span>HTTPS · outbound</span><span class="pair-flow-arrow">→</span></div>
       <div class="pair-flow-node pair-flow-node--cloud"><span class="flow-icon">${icon('cloud')}</span><div><strong>EasyWRT Cloud</strong><span>Receives telemetry and encrypted backups</span></div></div>
     </div>
-    <div class="pair-aside-foot">${icon('info')}<span>Demo preview: pairing adds a sample router to this browser workspace only. No live router is contacted. <strong>${count} of ${plan.limits.routers}</strong> router slots used on ${esc(plan.name)}.</span></div>
+    <div class="pair-aside-foot">${icon('info')}<span><strong>${count} of ${plan.limits.routers}</strong> router slots used on ${esc(plan.name)}. Pairing links the router to this workspace.</span></div>
   </aside>`;
 }
 
@@ -161,7 +162,7 @@ function renderPair() {
       <p class="eyebrow eyebrow--light">Step 1 of 3</p>
       <h1 class="pair-title">Which router are we pairing?</h1>
       <p class="pair-sub">Give it a name you’ll recognise in the fleet. A model label is optional.</p>
-      <div id="pair-notice" class="notice notice--warn" role="alert" ${atCap && !UI.formError ? '' : 'hidden'}>${atCap ? `${icon('info')} You’re already using all ${esc(PLANS[effectivePlan().id].limits.routers)} router slots on ${esc(effectivePlan().name)}. Upgrade or remove a router before adding another.` : ''}</div>
+      <div id="pair-notice" class="notice notice--warn" role="alert" ${atCap && !UI.formError ? '' : 'hidden'}>${atCap ? `${icon('info')} You’re already using all ${esc(PLANS[effectivePlan().id].limits.routers)} router slots on ${esc(effectivePlan().name)}. Remove a router before adding another.` : ''}</div>
       <div id="pair-error" class="notice notice--error" role="alert" ${UI.formError ? '' : 'hidden'}>${UI.formError ? esc(UI.formError) : ''}</div>
       <form id="pair-form-1" novalidate>
         <div class="field">
